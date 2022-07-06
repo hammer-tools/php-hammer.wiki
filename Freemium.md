@@ -9,7 +9,7 @@ However, this plugin is currently under development. Which means all features ar
 
 **Paid features:**
 
-- Inspections customizables;
+- Inspections customizable;
 - Inspections with quick-fixes;
 
 **Note:** other features may be implemented in the future and may become free or paid.
