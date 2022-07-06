@@ -1,21 +1,7 @@
-These are the currently supported inspections.
+Currently, **10 inspections** have been implemented.
 
 # Code Style
 
-## Nullable type format
-
-This inspection allows normalizing the definition of nullable types.
-
-You can decide between using the short (`?int`) or long (`int|null`) format.
-
-<small>Since 0.1.0</small>
-
-## Nullable type on the rightmost side
-
-This inspection reinforces that the nullable type (`null` itself) will always be the rightmost type among the types.
-
-**Example:** in a list of types like `null|string|int`, it will be suggested to use like `string|int|null`.
- 
 ## Array can be packed
 
 This inspection reinforces that some array structures can be packed.
@@ -24,11 +10,63 @@ This inspection reinforces that some array structures can be packed.
 
 ## Case separator format
 
-This inspection reinforces the type of separator used after the `switch() case/default` clauses, which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+This inspection reinforces the type of separator used after the `switch()` `case`/`default` clauses,
+which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+
+## Nullable type format
+
+This inspection allows normalizing the definition of nullable types.
+
+You can decide between using the short (`?int`) or long (`int|null`) format.
+
+## Nullable type on the rightmost side
+
+This inspection reinforces that the nullable type (`null` itself) will always be the rightmost type among the types.
+
+**Example:** in a list of types like `null|string|int`, it will be suggested to use like `string|int|null`.
+
+## Parameter defaults to null
+
+This inspection enforces that function parameters that set a default value never set a value other than `null`.
+The default value must be defined by the function routine itself, whenever the argument is `null`.
+
+In this way the user will not need to rewrite the function's default value when he needs to modify the next parameter.
+In addition, in an eventual modification of the function, it will not need to be updated by the user.
+
+**Example:**
+
+```php
+function clue($items, $between = ", ", $last = " and ") {
+    return /** ... */;
+}
+
+// Note that it is necessary to rewrite the function's 2nd default argument.
+echo clue([ "a", "b", "c" ], ", ", " or ");
+```
+
+**Becomes:**
+
+```php
+function clue($items, $between = null, $last = null) {
+    $between ??= ", ";
+    $last    ??= " and ";
+
+    return /** ... */;
+}
+
+// Now just use `null` and the function will decide the correct value.
+echo clue([ "a", "b", "c" ], null, " or ")
+```
+
+## Parameter is implicitly nullable
+
+This inspection enforces that a typed parameter with
+default value `null` explicitly define the `null` as type.
 
 ## Sort use() variables
 
-This inspection reinforces that the order of variables in `use()` is the same order that this variables are used internally by the own function.
+This inspection reinforces that the order of variables in `use()` is
+the same order that this variables are used internally by the own function.
 
 # Flow Optimization
 
@@ -49,3 +87,32 @@ if ($conditional) {
 
 return true;
 ```
+
+# Dead Code
+
+## Unused use() reference for variable
+
+This inspection identifies the reference usage for variables in `use()` clause
+that are never used in write mode. Therefore, the reference can be safely removed.
+
+**Example:**
+
+```php
+$example = function () use (&$a, $b) {
+    return $a + $b;
+}
+```
+
+**Becomes:**
+
+```php
+$example = function () use ($a, $b) {
+    return $a + $b;
+}
+```
+
+## Unused use() variable
+
+This inspection identifies variables declared in `use()` clause of anonymous functions
+that are not being used and can be safely removed.
+
