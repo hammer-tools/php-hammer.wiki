@@ -1,6 +1,13 @@
-Currently, **10 inspections** have been implemented.
+Currently, **11 inspections** have been implemented.
 
 # Code Style
+
+## Anonymous function can be static
+
+This inspection checks whether an anonymous function can be `static`.
+
+Static functions consume less resources, but it is considered a micro-optimization.
+So the focus here is just for code style.
 
 ## Array can be packed
 
