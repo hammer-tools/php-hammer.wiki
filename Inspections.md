@@ -2,6 +2,8 @@ Currently, **13 inspections** have been implemented.
 
 # Code Style
 
+<a id="anonymous-function-static-inspection"></a>
+
 ## Anonymous function can be static
 
 This inspection checks whether an anonymous function can be `static`.
@@ -9,16 +11,22 @@ This inspection checks whether an anonymous function can be `static`.
 Static functions consume less resources, but it is considered a micro-optimization.
 So the focus here is just for code style.
 
+<a id="array-packable-inspection"></a>
+
 ## Array can be packed
 
 This inspection reinforces that some array structures can be packed.
 
 **Example:** `[ 0 => 'a', 1 => 'b' ]` can be replaced with just `[ 'a', 'b' ]`.
 
+<a id="case-separator-format-inspection"></a>
+
 ## Case separator format
 
 This inspection reinforces the type of separator used after the `switch()` `case`/`default` clauses,
 which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+
+<a id="nullable-type-format-inspection"></a>
 
 ## Nullable type format
 
@@ -26,11 +34,15 @@ This inspection allows normalizing the definition of nullable types.
 
 You can decide between using the short (`?int`) or long (`int|null`) format.
 
+<a id="nullable-type-rightmost-inspection"></a>
+
 ## Nullable type on the rightmost side
 
 This inspection reinforces that the nullable type (`null` itself) will always be the rightmost type among the types.
 
 **Example:** in a list of types like `null|string|int`, it will be suggested to use like `string|int|null`.
+
+<a id="parameter-defaults-null-inspection"></a>
 
 ## Parameter defaults to null
 
@@ -65,10 +77,14 @@ function clue($items, $between = null, $last = null) {
 echo clue([ "a", "b", "c" ], null, " or ")
 ```
 
+<a id="parameter-implicitly-nullable-inspection"></a>
+
 ## Parameter is implicitly nullable
 
 This inspection enforces that a typed parameter with
 default value `null` explicitly define the `null` as type.
+
+<a id="cast-intval-inspection"></a>
 
 ## Replace function cast to type cast
 
@@ -77,12 +93,16 @@ and suggests replacing it with **type cast** (eg. `(int)`, `(string)` etc.).
 
 Furthermore, this modification is considered a good micro-optimization.
 
+<a id="sort-use-variables-inspection"></a>
+
 ## Sort use() variables
 
 This inspection reinforces that the order of variables in `use()` is
 the same order that this variables are used internally by the own function.
 
 # Flow Optimization
+
+<a id="redundant-return-point-inspection"></a>
 
 ## Redundant return point
 
@@ -104,12 +124,16 @@ return true;
 
 # Code Error
 
+<a id="static-anonymous-function-cannot-access-this-inspection"></a>
+
 ## Static anonymous function can't access $this
 
 This inspection checks whether a static anonymous function refers to `$this`,
 which is a **fatal error**.
 
 # Dead Code
+
+<a id="unused-use-variable-reference-inspection"></a>
 
 ## Unused use() reference for variable
 
@@ -131,6 +155,8 @@ $example = function () use ($a, $b) {
     return $a + $b;
 }
 ```
+
+<a id="unused-use-variable-inspection"></a>
 
 ## Unused use() variable
 
