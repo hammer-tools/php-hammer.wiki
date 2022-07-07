@@ -1,4 +1,4 @@
-Currently, **12 inspections** have been implemented.
+Currently, **13 inspections** have been implemented.
 
 # Code Style
 
@@ -69,6 +69,13 @@ echo clue([ "a", "b", "c" ], null, " or ")
 
 This inspection enforces that a typed parameter with
 default value `null` explicitly define the `null` as type.
+
+## Replace function cast to type cast
+
+This inspection checks the use of **function cast** (eg. `intval()`, `strval()` etc.)
+and suggests replacing it with **type cast** (eg. `(int)`, `(string)` etc.).
+
+Furthermore, this modification is considered a good micro-optimization.
 
 ## Sort use() variables
 
