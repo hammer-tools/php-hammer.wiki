@@ -1,4 +1,4 @@
-Currently, **11 inspections** have been implemented.
+Currently, **12 inspections** have been implemented.
 
 # Code Style
 
@@ -94,6 +94,13 @@ if ($conditional) {
 
 return true;
 ```
+
+# Code Error
+
+## Static anonymous function can't access $this
+
+This inspection checks whether a static anonymous function refers to `$this`,
+which is a **fatal error**.
 
 # Dead Code
 
