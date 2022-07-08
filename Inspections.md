@@ -1,4 +1,4 @@
-Currently, **13 inspections** have been implemented.
+Currently, **16 inspections** have been implemented.
 
 # Code Style
 
@@ -18,6 +18,12 @@ So the focus here is just for code style.
 This inspection reinforces that some array structures can be packed.
 
 **Example:** `[ 0 => 'a', 1 => 'b' ]` can be replaced with just `[ 'a', 'b' ]`.
+
+<a id="to-string-simplification-inspection"></a>
+
+## Call to __toString() can be simplified
+
+This inspection suggests replace `__toString()` with a simple type cast `(string)`.
 
 <a id="case-separator-format-inspection"></a>
 
@@ -99,6 +105,21 @@ Furthermore, this modification is considered a good micro-optimization.
 
 This inspection reinforces that the order of variables in `use()` is
 the same order that this variables are used internally by the own function.
+
+<a id="string-simplification-inspection"></a>
+
+## String can be simplified
+
+This inspection identifies strings that can be simplified by the type cast `(string)`.
+
+<a id="type-cast-normalization-inspection"></a>
+
+## Type cast normalization
+
+This inspection helps normalize the format of type casts `int`, `float` and `bool`.
+You can choose to use short or long format.
+
+In addition, it takes the opportunity to update older type casts such as `double` and `real` to `float`.
 
 # Flow Optimization
 
