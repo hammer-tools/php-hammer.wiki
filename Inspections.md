@@ -1,4 +1,4 @@
-Currently, **16 inspections** have been implemented.
+Currently, **17 inspections** have been implemented.
 
 # Code Style
 
@@ -31,6 +31,16 @@ This inspection suggests replace `__toString()` with a simple type cast `(string
 
 This inspection reinforces the type of separator used after the `switch()` `case`/`default` clauses,
 which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+
+<a id="comparison-scalar-order-inspection"></a>
+
+## Comparison order with scalar normalization
+
+This inspection helps normalize the order of comparisons with scalar types such as strings,
+numbers and constants in general.
+
+You can decide whether you prefer scalar types to always be on the left or right side.
+In programming, keeping scalar types on the left side is known as **Yoda style**.
 
 <a id="nullable-type-format-inspection"></a>
 
