@@ -1,4 +1,4 @@
-Currently, **17 inspections** have been implemented.
+Currently, **19 inspections** have been implemented.
 
 # Code Style
 
@@ -31,6 +31,13 @@ This inspection suggests replace `__toString()` with a simple type cast `(string
 
 This inspection reinforces the type of separator used after the `switch()` `case`/`default` clauses,
 which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+
+<a id="class-self-reference-format-inspection"></a>
+
+## Class self-reference format normalization
+
+This inspection normalizes the class self-reference format
+(eg. `ClassName::class` becomes `self::class`, or vice-versa).
 
 <a id="comparison-scalar-order-inspection"></a>
 
@@ -108,6 +115,13 @@ This inspection checks the use of **function cast** (eg. `intval()`, `strval()` 
 and suggests replacing it with **type cast** (eg. `(int)`, `(string)` etc.).
 
 Furthermore, this modification is considered a good micro-optimization.
+
+<a id="compact-replacement-inspection"></a>
+
+## Replace with compact()
+
+This inspection checks for an opportunity to replace
+an array (whose keys represent variables of the same name) to `compact()`.
 
 <a id="sort-use-variables-inspection"></a>
 
