@@ -1,4 +1,4 @@
-Currently, **20 inspections** have been implemented.
+Currently, **21 inspections** have been implemented.
 
 # Code Style
 
@@ -145,6 +145,22 @@ You can choose to use short or long format.
 
 In addition, it takes the opportunity to update older type casts such as `double` and `real` to `float`.
 
+# Code Error
+
+<a id="file-classname-case-inspection"></a>
+
+## Class name must match the file that stores it
+
+This inspection verifies that the case of the name of the class that defines the file is
+the same as the name of the file. This difference can cause problems when publishing the project to a Unix environment.
+
+<a id="static-anonymous-function-cannot-access-this-inspection"></a>
+
+## Static anonymous function can't access $this
+
+This inspection checks whether a static anonymous function refers to `$this`,
+which is a **fatal error**.
+
 # Deprecation
 
 <a id="dollar-sign-outside-curly-braces-inspection"></a>
@@ -180,15 +196,6 @@ if ($conditional) {
 
 return true;
 ```
-
-# Code Error
-
-<a id="static-anonymous-function-cannot-access-this-inspection"></a>
-
-## Static anonymous function can't access $this
-
-This inspection checks whether a static anonymous function refers to `$this`,
-which is a **fatal error**.
 
 # Dead Code
 
