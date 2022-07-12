@@ -1,4 +1,4 @@
-Currently, **19 inspections** have been implemented.
+Currently, **20 inspections** have been implemented.
 
 # Code Style
 
@@ -144,6 +144,20 @@ This inspection helps normalize the format of type casts `int`, `float` and `boo
 You can choose to use short or long format.
 
 In addition, it takes the opportunity to update older type casts such as `double` and `real` to `float`.
+
+# Deprecation
+
+<a id="dollar-sign-outside-curly-braces-inspection"></a>
+
+## Dollar sign outside of the curly braces
+
+This inspection checks the usage of the dollar sign (`$`) outside of the curly braces on strings,
+which is deprecated as of PHP 8.2.
+
+**Important:** using dollar sign **inside** curly braces is still allowed (eg. `"{$x}"`),
+what is no longer allowed is using **outside** (eg. `"${x}"`).
+
+The difference in usage is subtle, so this inspection can help you avoid this type of problem.
 
 # Flow Optimization
 
