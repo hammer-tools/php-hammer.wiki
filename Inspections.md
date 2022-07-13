@@ -1,4 +1,4 @@
-Currently, **21 inspections** have been implemented.
+Currently, **27 inspections** have been implemented.
 
 # Code Style
 
@@ -6,7 +6,7 @@ Currently, **21 inspections** have been implemented.
 
 ## Anonymous function can be static
 
-This inspection checks whether an anonymous function can be `static`.
+This inspection checks whether an anonymous function can be `` static ``.
 
 Static functions consume less resources, but it is considered a micro-optimization.
 So the focus here is just for code style.
@@ -17,27 +17,27 @@ So the focus here is just for code style.
 
 This inspection reinforces that some array structures can be packed.
 
-**Example:** `[ 0 => 'a', 1 => 'b' ]` can be replaced with just `[ 'a', 'b' ]`.
+**Example:** `` [ 0 => 'a', 1 => 'b' ] `` can be replaced with just `` [ 'a', 'b' ] ``.
 
 <a id="to-string-simplification-inspection"></a>
 
 ## Call to __toString() can be simplified
 
-This inspection suggests replace `__toString()` with a simple type cast `(string)`.
+This inspection suggests replace `` __toString() `` with a simple type cast `` (string) ``.
 
 <a id="case-separator-format-inspection"></a>
 
 ## Case separator format
 
-This inspection reinforces the type of separator used after the `switch()` `case`/`default` clauses,
-which can be a colon (eg. `case 123: ...`) or semicolon (eg. `case 123; ...`).
+This inspection reinforces the type of separator used after the `` switch() `` `` case ``/`` default `` clauses,
+which can be a colon (eg. `` case 123: ... ``) or semicolon (eg. `` case 123; ... ``).
 
 <a id="class-self-reference-format-inspection"></a>
 
 ## Class self-reference format normalization
 
 This inspection normalizes the class self-reference format
-(eg. `ClassName::class` becomes `self::class`, or vice-versa).
+(eg. `` ClassName::class `` becomes `` self::class ``, or vice-versa).
 
 <a id="comparison-scalar-order-inspection"></a>
 
@@ -55,22 +55,22 @@ In programming, keeping scalar types on the left side is known as **Yoda style**
 
 This inspection allows normalizing the definition of nullable types.
 
-You can decide between using the short (`?int`) or long (`int|null`) format.
+You can decide between using the short (`` ?int ``) or long (`` int|null ``) format.
 
 <a id="nullable-type-rightmost-inspection"></a>
 
 ## Nullable type on the rightmost side
 
-This inspection reinforces that the nullable type (`null` itself) will always be the rightmost type among the types.
+This inspection reinforces that the nullable type (`` null `` itself) will always be the rightmost type among the types.
 
-**Example:** in a list of types like `null|string|int`, it will be suggested to use like `string|int|null`.
+**Example:** in a list of types like `` null|string|int ``, it will be suggested to use like `` string|int|null ``.
 
 <a id="parameter-defaults-null-inspection"></a>
 
 ## Parameter defaults to null
 
-This inspection enforces that function parameters that set a default value never set a value other than `null`.
-The default value must be defined by the function routine itself, whenever the argument is `null`.
+This inspection enforces that function parameters that set a default value never set a value other than `` null ``.
+The default value must be defined by the function routine itself, whenever the argument is `` null ``.
 
 In this way the user will not need to rewrite the function's default value when he needs to modify the next parameter.
 In addition, in an eventual modification of the function, it will not need to be updated by the user.
@@ -105,14 +105,23 @@ echo clue([ "a", "b", "c" ], null, " or ")
 ## Parameter is implicitly nullable
 
 This inspection enforces that a typed parameter with
-default value `null` explicitly define the `null` as type.
+default value `` null `` explicitly define the `` null `` as type.
+
+<a id="backtick-replacement-inspection"></a>
+
+## Replace backtick operator
+
+This inspection suggests replacing the backtick operator (`` `example` ``)
+with its equivalent function (`` shell_exec() ``).
+
+This helps to avoid a little visual clutter when reading the code, making the expected behavior very clear.
 
 <a id="cast-intval-inspection"></a>
 
 ## Replace function cast to type cast
 
-This inspection checks the use of **function cast** (eg. `intval()`, `strval()` etc.)
-and suggests replacing it with **type cast** (eg. `(int)`, `(string)` etc.).
+This inspection checks the use of **function cast** (eg. `` intval() ``, `` strval() `` etc.)
+and suggests replacing it with **type cast** (eg. `` (int) ``, `` (string) `` etc.).
 
 Furthermore, this modification is considered a good micro-optimization.
 
@@ -121,29 +130,40 @@ Furthermore, this modification is considered a good micro-optimization.
 ## Replace with compact()
 
 This inspection checks for an opportunity to replace
-an array (whose keys represent variables of the same name) to `compact()`.
+an array (whose keys represent variables of the same name) to `` compact() ``.
 
 <a id="sort-use-variables-inspection"></a>
 
 ## Sort use() variables
 
-This inspection reinforces that the order of variables in `use()` is
+This inspection reinforces that the order of variables in `` use() `` is
 the same order that this variables are used internally by the own function.
 
 <a id="string-simplification-inspection"></a>
 
 ## String can be simplified
 
-This inspection identifies strings that can be simplified by the type cast `(string)`.
+This inspection identifies strings that can be simplified by the type cast `` (string) ``.
 
 <a id="type-cast-normalization-inspection"></a>
 
 ## Type cast normalization
 
-This inspection helps normalize the format of type casts `int`, `float` and `bool`.
+This inspection helps normalize the format of type casts `` int ``, `` float `` and `` bool ``.
 You can choose to use short or long format.
 
-In addition, it takes the opportunity to update older type casts such as `double` and `real` to `float`.
+In addition, it takes the opportunity to update older type casts such as `` double `` and `` real `` to `` float ``.
+
+<a id="unary-operator-format-inspection"></a>
+
+## Unary increase/decrease format
+
+This inspection helps normalize the format of increment and decrement
+unary expressions (`` $a++ `` and `` $a-- ``, respectively),
+allowing to decide which side the operator should be present.
+
+However, not every unary expression can be modified,
+so this inspection only acts in safe conditions.
 
 # Code Error
 
@@ -158,7 +178,7 @@ the same as the name of the file. This difference can cause problems when publis
 
 ## Static anonymous function can't access $this
 
-This inspection checks whether a static anonymous function refers to `$this`,
+This inspection checks whether a static anonymous function refers to `` $this ``,
 which is a **fatal error**.
 
 # Deprecation
@@ -167,21 +187,29 @@ which is a **fatal error**.
 
 ## Dollar sign outside of the curly braces
 
-This inspection checks the usage of the dollar sign (`$`) outside of the curly braces on strings,
+This inspection checks the usage of the dollar sign (`` $ ``) outside of the curly braces on strings,
 which is deprecated as of PHP 8.2.
 
-**Important:** using dollar sign **inside** curly braces is still allowed (eg. `"{$x}"`),
-what is no longer allowed is using **outside** (eg. `"${x}"`).
+**Important:** using dollar sign **inside** curly braces is still allowed (eg. `` "{$x}" ``),
+what is no longer allowed is using **outside** (eg. `` "${x}" ``).
 
 The difference in usage is subtle, so this inspection can help you avoid this type of problem.
 
 # Flow Optimization
 
+<a id="array-map-first-class-inspection"></a>
+
+## First-class callable replacement for array_map()
+
+This inspection checks calls to `` array_map() `` that can be converted to **first-class callables**.
+
+<small>Available as of PHP 8.1.</small>
+
 <a id="redundant-return-point-inspection"></a>
 
 ## Redundant return point
 
-This inspection identifies redundant `return` points that can be safely removed.
+This inspection identifies redundant `` return `` points that can be safely removed.
 
 **Example:**
 
@@ -197,13 +225,62 @@ if ($conditional) {
 return true;
 ```
 
+# Code Smell
+
+<a id="function-error-silenced-inspection"></a>
+
+## Function call using error control operator
+
+This inspection checks the use of the **error control operator**,
+also known as **at-operator** (`` @ ``) which allows you to suppress
+errors that may occur during the execution of the function.
+
+However, its use is not recommended, since important errors can be suppressed and
+modify the expected behavior of the application.
+
+Only at specific points this operator must be used, such as to avoid a race condition using functions like `` mkdir() ``.
+
+<a id="senseless-array-merge-usage-inspection"></a>
+
+## Senseless array_merge() usage
+
+This inspection checks for senseless `` array_merge() `` usage.
+
+In short, you should use `` array_merge() `` only when there is a set of arrays greater than one.
+
+<a id="senseless-parent-call-empty-inspection"></a>
+
+## Senseless call to empty parent method
+
+This inspection identifies calls to methods belonging to the parent that are empty.
+
+Empty methods are usually created so that an implementation of the class determines that an abstract method
+serves no purpose at that level, and that they may be implemented at lower levels.
+
+```php
+abstract class A {
+    abstract function example();
+}
+
+class B extends A {
+    function example() { /* literally nothing */ }
+}
+
+class C extends B {
+    function example() {
+        parent::example(); // why?
+        /* doSomething() */
+    }
+}
+```
+
 # Dead Code
 
 <a id="unused-use-variable-reference-inspection"></a>
 
 ## Unused use() reference for variable
 
-This inspection identifies the reference usage for variables in `use()` clause
+This inspection identifies the reference usage for variables in `` use() `` clause
 that are never used in write mode. Therefore, the reference can be safely removed.
 
 **Example:**
@@ -226,6 +303,6 @@ $example = function () use ($a, $b) {
 
 ## Unused use() variable
 
-This inspection identifies variables declared in `use()` clause of anonymous functions
+This inspection identifies variables declared in `` use() `` clause of anonymous functions
 that are not being used and can be safely removed.
 
