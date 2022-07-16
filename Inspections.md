@@ -1,4 +1,4 @@
-Currently, **27 inspections** have been implemented.
+Currently, **29 inspections** have been implemented.
 
 # Code Style
 
@@ -165,6 +165,12 @@ allowing to decide which side the operator should be present.
 However, not every unary expression can be modified,
 so this inspection only acts in safe conditions.
 
+<a id="string-curly-inspection"></a>
+
+## Variable must have curly braces
+
+This inspection enforces the use of curly braces on variables within strings to clarify the intent of the code.
+
 # Code Error
 
 <a id="file-classname-case-inspection"></a>
@@ -273,6 +279,13 @@ class C extends B {
     }
 }
 ```
+
+<a id="senseless-number-format-zero-decimal-inspection"></a>
+
+## Senseless number_format() with zero decimal point
+
+This inspection checks calls to the `` number_format() `` function using zero as the decimal argument,
+which means that the function used is unnecessary and can be replaced by type casting, with a performance gain of 50%+.
 
 # Dead Code
 
