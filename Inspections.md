@@ -1,4 +1,4 @@
-Currently, **29 inspections** have been implemented.
+Currently, **33 inspections** have been implemented.
 
 # Code Style
 
@@ -48,6 +48,16 @@ numbers and constants in general.
 
 You can decide whether you prefer scalar types to always be on the left or right side.
 In programming, keeping scalar types on the left side is known as **Yoda style**.
+
+<a id="null-check-format-inspection"></a>
+
+## Null check format
+
+This inspection helps normalize the format of the null check.
+You may decide to use the `` is_null() `` function or the `` === `` comparison.
+
+Even though `` is_null() `` is a function, PHP has enough optimization that the cost is exactly the same as a comparison.
+So just pay attention to the code style. There are no gains or losses here beyond that.
 
 <a id="nullable-type-format-inspection"></a>
 
@@ -203,6 +213,13 @@ The difference in usage is subtle, so this inspection can help you avoid this ty
 
 # Flow Optimization
 
+<a id="if-simplification-else-inspection"></a>
+
+## Drop useless conditional
+
+This inspection identifies conditionals that can be safely removed,
+since their `` else `` structure is identical to the main structure.
+
 <a id="array-map-first-class-inspection"></a>
 
 ## First-class callable replacement for array_map()
@@ -210,6 +227,60 @@ The difference in usage is subtle, so this inspection can help you avoid this ty
 This inspection checks calls to `` array_map() `` that can be converted to **first-class callables**.
 
 <small>Available as of PHP 8.1.</small>
+
+<a id="if-simplification-and-inspection"></a>
+
+## Merge simple nested conditionals
+
+This inspection identifies nested `` if() `` conditions that can be merged into one.
+However, complex conditions are ignored in order to maintain a better visual quality of the code.
+
+**Example:**
+
+```php
+if (condition()) {
+    if (anotherCondition()) {
+        return true;
+    }
+}
+```
+
+**Becomes:**
+
+```php
+if (condition() &&
+    anotherCondition()) {
+    return true;
+}
+```
+
+<a id="if-simplification-or-inspection"></a>
+
+## Merge simple subsequent conditionals
+
+This inspection identifies `` if() `` conditions that can be merged with subsequent one.
+However, complex conditions are ignored in order to maintain a better visual quality of the code.
+
+**Example:**
+
+```php
+if (condition()) {
+    return true;
+}
+
+if (anotherCondition()) {
+    return true;
+}
+```
+
+**Becomes:**
+
+```php
+if (condition() ||
+    anotherCondition()) {
+    return true;
+}
+```
 
 <a id="redundant-return-point-inspection"></a>
 
