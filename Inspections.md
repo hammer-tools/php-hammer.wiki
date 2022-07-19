@@ -1,4 +1,4 @@
-Currently, **33 inspections** have been implemented.
+Currently, **37 inspections** have been implemented.
 
 # Code Style
 
@@ -190,12 +190,34 @@ This inspection enforces the use of curly braces on variables within strings to 
 This inspection verifies that the case of the name of the class that defines the file is
 the same as the name of the file. This difference can cause problems when publishing the project to a Unix environment.
 
+<a id="compact-argument-invalid-inspection"></a>
+
+## Invalid compact() argument
+
+This inspection identifies invalid arguments for the `` compact() `` function,
+which accepts only <em>strings</em>, <em>arrays of strings</em> or variables representing these types.
+
 <a id="static-anonymous-function-cannot-access-this-inspection"></a>
 
 ## Static anonymous function can't access $this
 
 This inspection checks whether a static anonymous function refers to `` $this ``,
 which is a **fatal error**.
+
+# Code Warning
+
+<a id="debug-function-usage-inspection"></a>
+
+## Debug-related function usage
+
+This inspection notifies the use of debug functions, assisting in locating and removing to the production step.
+
+<a id="compact-variable-inspection"></a>
+
+## Variable usage in compact()
+
+This inspection identifies the use of literal variables as argument to the `` compact() `` function.
+This is usually an error, as this function should only take strings.
 
 # Deprecation
 
@@ -303,6 +325,12 @@ return true;
 ```
 
 # Code Smell
+
+<a id="compact-duplicated-terms-inspection"></a>
+
+## Duplicated terms in compact()
+
+This inspection identifies duplicated terms in the `` compact() `` function.
 
 <a id="function-error-silenced-inspection"></a>
 
