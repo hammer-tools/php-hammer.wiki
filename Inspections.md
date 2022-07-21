@@ -1,4 +1,4 @@
-Currently, **37 inspections** have been implemented.
+Currently, **38 inspections** have been implemented.
 
 # Code Style
 
@@ -203,6 +203,13 @@ which accepts only <em>strings</em>, <em>arrays of strings</em> or variables rep
 
 This inspection checks whether a static anonymous function refers to `` $this ``,
 which is a **fatal error**.
+
+<a id="native-member-usage-inspection"></a>
+
+## Using native types as objects
+
+This inspection identifies the mistaken use of a variable related to a native type as if it were an object,
+generating a fatal error.
 
 # Code Warning
 
