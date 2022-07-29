@@ -1,4 +1,4 @@
-Currently, **38 inspections** have been implemented.
+Currently, **39 inspections** have been implemented.
 
 # Code Style
 
@@ -31,6 +31,13 @@ This inspection suggests replace `` __toString() `` with a simple type cast `` (
 
 This inspection reinforces the type of separator used after the `` switch() `` `` case ``/`` default `` clauses,
 which can be a colon (eg. `` case 123: ... ``) or semicolon (eg. `` case 123; ... ``).
+
+<a id="classname-literal-inspection"></a>
+
+## Class name as string can be replaced
+
+This inspection identifies class names being specified as a string,
+and then suggests replacing them with the equivalent as `` ::class ``.
 
 <a id="class-self-reference-format-inspection"></a>
 
