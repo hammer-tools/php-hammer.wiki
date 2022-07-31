@@ -1,4 +1,4 @@
-Currently, **39 inspections** have been implemented.
+Currently, **41 inspections** have been implemented.
 
 # Code Style
 
@@ -222,9 +222,19 @@ generating a fatal error.
 
 <a id="debug-function-usage-inspection"></a>
 
-## Debug-related function usage
+## Debug function usage
 
 This inspection notifies the use of debug functions, assisting in locating and removing to the production step.
+
+<a id="backslash-filename-usage-inspection"></a>
+
+## Usage of backslash on filesystem-related names
+
+This inspection identifies the use of backslash (eg. `` dir\file.php ``) in File System related functions,
+also taking into account the `` include `` and `` require `` expressions.
+
+Only Windows allows the use of backslash. When running the file on a Unix server, for example,
+you are likely to run into serious problems.
 
 <a id="compact-variable-inspection"></a>
 
@@ -399,6 +409,12 @@ class C extends B {
 
 This inspection checks calls to the `` number_format() `` function using zero as the decimal argument,
 which means that the function used is unnecessary and can be replaced by type casting, with a performance gain of 50%+.
+
+<a id="function-alias-usage-inspection"></a>
+
+## Usage of alias function
+
+This inspection helps to avoid using alias functions by suggesting replacing them with the target function.
 
 # Dead Code
 
