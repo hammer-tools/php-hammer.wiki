@@ -1,4 +1,4 @@
-Currently, **41 inspections** have been implemented.
+Currently, **43 inspections** have been implemented.
 
 # Code Style
 
@@ -346,6 +346,50 @@ if ($conditional) {
 }
 
 return true;
+```
+
+<a id="return-ternary-replacement-inspection"></a>
+
+## Return-ternary can be replaced by if()
+
+This inspection aims to avoid the use of return-ternary, suggesting the replacement with an `` if() ``.
+Thus both reading and maintenance becomes simpler.
+
+**Example:**
+
+```php
+return expr() ? 123 : 456;
+```
+
+**Becomes:**
+
+```php
+if (expr()) {
+    return 123;
+}
+
+return 456;
+```
+
+<a id="ternary-simplification-inspection"></a>
+
+## Simplify ternary operation
+
+This inspection analyzes the possibility of simplifying ternary operators with identical or non-identical comparisons.
+
+For example, the code `` $x === $y ? $y : $x `` can be simplified to just `` $x ``,
+since if the comparison is `` true ``, it means that the true side is the value of what is being compared (`` $y ``).
+And since the false side returns the expression itself as well,
+then the ternary operator is unnecessary since the answer will always be the expression itself compared.
+
+**Example:**
+
+```php
+return $x === 123 ? 123 : $x;
+
+// If $x is 123, then return 123 (the value of $x itself);
+// If $x is not 123, then return the value of $x itself;
+// Therefore, the value of $x itself is always returned.
 ```
 
 # Code Smell
