@@ -11,8 +11,6 @@ This inspection checks whether an anonymous function can be `` static ``.
 Static functions consume less resources, but it is considered a micro-optimization.
 So the focus here is just for code style.
 
-https://user-images.githubusercontent.com/421851/182294886-194814c7-21c3-4af0-8f99-2472577e200b.mp4
-
 <a id="array-packable-inspection"></a>
 
 ## Array can be packed
