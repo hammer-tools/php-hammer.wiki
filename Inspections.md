@@ -1,4 +1,4 @@
-Currently, **43 inspections** have been implemented.
+Currently, **44 inspections** have been implemented.
 
 # Code Style
 
@@ -412,6 +412,26 @@ However, its use is not recommended, since important errors can be suppressed an
 modify the expected behavior of the application.
 
 Only at specific points this operator must be used, such as to avoid a race condition using functions like `` mkdir() ``.
+
+<a id="conditionals-null-safe-operator-inspection"></a>
+
+## Replace with null-safe operator
+
+This inspection finds the use of the `` && `` operator which can be simplified
+into the use of the null-safe operator, available since PHP 8.
+A `` (bool) `` cast can be applied under certain conditions to maintain the expected behavior.
+
+**Example:**
+
+```php
+return $date && $date->isTomorrow();
+```
+
+**Becomes:**
+
+```php
+return $date?->isTomorrow();
+```
 
 <a id="senseless-array-merge-usage-inspection"></a>
 
