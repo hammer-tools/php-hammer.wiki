@@ -1,4 +1,4 @@
-Currently, **44 inspections** have been implemented.
+Currently, **45 inspections** have been implemented.
 
 # Code Style
 
@@ -187,6 +187,101 @@ so this inspection only acts in safe conditions.
 ## Variable must have curly braces
 
 This inspection enforces the use of curly braces on variables within strings to clarify the intent of the code.
+
+# Code Smell
+
+<a id="senseless-array-unpacking-inspection"></a>
+
+## Array unpacking can be simplified
+
+This inspection identifies unpacking arrays that are unnecessary,
+suggesting replacing them with the array itself.
+
+<a id="compact-duplicated-terms-inspection"></a>
+
+## Duplicated terms in compact()
+
+This inspection identifies duplicated terms in the `` compact() `` function.
+
+<a id="function-error-silenced-inspection"></a>
+
+## Function call using error control operator
+
+This inspection checks the use of the **error control operator**,
+also known as **at-operator** (`` @ ``) which allows you to suppress
+errors that may occur during the execution of the function.
+
+However, its use is not recommended, since important errors can be suppressed and
+modify the expected behavior of the application.
+
+Only at specific points this operator must be used, such as to avoid a race condition using functions like `` mkdir() ``.
+
+<a id="conditionals-null-safe-operator-inspection"></a>
+
+## Replace with null-safe operator
+
+This inspection finds the use of the `` && `` operator which can be simplified
+into the use of the null-safe operator, available since PHP 8.
+A `` (bool) `` cast can be applied under certain conditions to maintain the expected behavior.
+
+**Example:**
+
+```php
+return $date && $date->isTomorrow();
+```
+
+**Becomes:**
+
+```php
+return $date?->isTomorrow();
+```
+
+<a id="senseless-array-merge-usage-inspection"></a>
+
+## Senseless array_merge() usage
+
+This inspection checks for senseless `` array_merge() `` usage.
+
+In short, you should use `` array_merge() `` only when there is a set of arrays greater than one.
+
+<a id="senseless-parent-call-empty-inspection"></a>
+
+## Senseless call to empty parent method
+
+This inspection identifies calls to methods belonging to the parent that are empty.
+
+Empty methods are usually created so that an implementation of the class determines that an abstract method
+serves no purpose at that level, and that they may be implemented at lower levels.
+
+```php
+abstract class A {
+    abstract function example();
+}
+
+class B extends A {
+    function example() { /* literally nothing */ }
+}
+
+class C extends B {
+    function example() {
+        parent::example(); // why?
+        /* doSomething() */
+    }
+}
+```
+
+<a id="senseless-number-format-zero-decimal-inspection"></a>
+
+## Senseless number_format() with zero decimal point
+
+This inspection checks calls to the `` number_format() `` function using zero as the decimal argument,
+which means that the function used is unnecessary and can be replaced by type casting, with a performance gain of 50%+.
+
+<a id="function-alias-usage-inspection"></a>
+
+## Usage of alias function
+
+This inspection helps to avoid using alias functions by suggesting replacing them with the target function.
 
 # Code Error
 
@@ -391,94 +486,6 @@ return $x === 123 ? 123 : $x;
 // If $x is not 123, then return the value of $x itself;
 // Therefore, the value of $x itself is always returned.
 ```
-
-# Code Smell
-
-<a id="compact-duplicated-terms-inspection"></a>
-
-## Duplicated terms in compact()
-
-This inspection identifies duplicated terms in the `` compact() `` function.
-
-<a id="function-error-silenced-inspection"></a>
-
-## Function call using error control operator
-
-This inspection checks the use of the **error control operator**,
-also known as **at-operator** (`` @ ``) which allows you to suppress
-errors that may occur during the execution of the function.
-
-However, its use is not recommended, since important errors can be suppressed and
-modify the expected behavior of the application.
-
-Only at specific points this operator must be used, such as to avoid a race condition using functions like `` mkdir() ``.
-
-<a id="conditionals-null-safe-operator-inspection"></a>
-
-## Replace with null-safe operator
-
-This inspection finds the use of the `` && `` operator which can be simplified
-into the use of the null-safe operator, available since PHP 8.
-A `` (bool) `` cast can be applied under certain conditions to maintain the expected behavior.
-
-**Example:**
-
-```php
-return $date && $date->isTomorrow();
-```
-
-**Becomes:**
-
-```php
-return $date?->isTomorrow();
-```
-
-<a id="senseless-array-merge-usage-inspection"></a>
-
-## Senseless array_merge() usage
-
-This inspection checks for senseless `` array_merge() `` usage.
-
-In short, you should use `` array_merge() `` only when there is a set of arrays greater than one.
-
-<a id="senseless-parent-call-empty-inspection"></a>
-
-## Senseless call to empty parent method
-
-This inspection identifies calls to methods belonging to the parent that are empty.
-
-Empty methods are usually created so that an implementation of the class determines that an abstract method
-serves no purpose at that level, and that they may be implemented at lower levels.
-
-```php
-abstract class A {
-    abstract function example();
-}
-
-class B extends A {
-    function example() { /* literally nothing */ }
-}
-
-class C extends B {
-    function example() {
-        parent::example(); // why?
-        /* doSomething() */
-    }
-}
-```
-
-<a id="senseless-number-format-zero-decimal-inspection"></a>
-
-## Senseless number_format() with zero decimal point
-
-This inspection checks calls to the `` number_format() `` function using zero as the decimal argument,
-which means that the function used is unnecessary and can be replaced by type casting, with a performance gain of 50%+.
-
-<a id="function-alias-usage-inspection"></a>
-
-## Usage of alias function
-
-This inspection helps to avoid using alias functions by suggesting replacing them with the target function.
 
 # Dead Code
 
