@@ -1,4 +1,4 @@
-Currently, **45 inspections** have been implemented.
+Currently, **46 inspections** have been implemented.
 
 # Code Style
 
@@ -305,6 +305,17 @@ which accepts only <em>strings</em>, <em>arrays of strings</em> or variables rep
 
 This inspection checks whether a static anonymous function refers to `` $this ``,
 which is a **fatal error**.
+
+<a id="compact-inside-short-function-inspection"></a>
+
+## Usage of compact() inside short functions
+
+Using the `` compact() `` function can cause a bug in PHP
+(<a href="https://bugs.php.net/bug.php?id=78970">#78970</a>)
+where the expected variable cannot be imported automatically.
+
+In this case, the suggestion is to avoid using this function inside short functions
+until this problem is resolved.
 
 <a id="native-member-usage-inspection"></a>
 
