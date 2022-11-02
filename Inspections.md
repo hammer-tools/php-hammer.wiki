@@ -1,4 +1,4 @@
-Currently, **46 inspections** have been implemented.
+Currently, **47 inspections** have been implemented.
 
 # Code Style
 
@@ -215,6 +215,26 @@ However, its use is not recommended, since important errors can be suppressed an
 modify the expected behavior of the application.
 
 Only at specific points this operator must be used, such as to avoid a race condition using functions like `` mkdir() ``.
+
+<a id="framework-optional-replacement-inspection"></a>
+
+## Replace optional() function
+
+This inspection identifies the use of the `` optional() `` function,
+implemented by frameworks like Laravel, and suggests replacing it with the PHP 8.0+ null safe operator,
+if available.
+
+**Example:**
+
+```php
+return optional($user->profile)->twitter_id;
+```
+
+**Becomes:**
+
+```php
+return $user->profile?->twitter_id;
+```
 
 <a id="conditionals-null-safe-operator-inspection"></a>
 
