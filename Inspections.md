@@ -1,4 +1,4 @@
-Currently, **47 inspections** have been implemented.
+Currently, **48 inspections** have been implemented.
 
 # Code Style
 
@@ -351,6 +351,13 @@ generating a fatal error.
 ## Debug function usage
 
 This inspection notifies the use of debug functions, assisting in locating and removing to the production step.
+
+<a id="missing-parent-call-inspection"></a>
+
+## Missing parent::call()
+
+This inspection ensures that an overridden method is calling its referent parent method.
+This guarantees that the class will maintain the behavior declared by the parent method.
 
 <a id="backslash-filename-usage-inspection"></a>
 
