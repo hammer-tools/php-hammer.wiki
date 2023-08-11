@@ -144,6 +144,10 @@ echo clue([ "a", "b", "c" ], null, " or ")
 This inspection enforces that a typed parameter with a
 default value of `` null `` explicitly defines `` null `` as the type.
 
+You can specify the format of the auto-fix as either short (`` ?int ``) or long (`` int|null ``).
+Please note that the long format is only supported in PHP projects version 8.0 onwards,
+so the short format will be used for older PHP versions automatically.
+
 <a id="backtick-replacement-inspection"></a>
 
 ## Replace backtick operator
