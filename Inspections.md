@@ -173,6 +173,13 @@ Furthermore, this modification is considered a good micro-optimization.
 This inspection checks for an opportunity to replace
 an array (whose keys represent variables of the same name) with `` compact() ``.
 
+You can choose the preferred format of the generated arguments:
+
+<ul>
+<li>**Positional arguments (as default):** generates as `` compact("a", "b", "c") ``</li>
+<li>**Named arguments:** generates as `` compact(var_name: ["a", "b", "c"]) `` (for PHP 8.0+ only)</li>
+</ul>
+
 <a id="sort-use-variables-inspection"></a>
 
 ## Sort use() variables
