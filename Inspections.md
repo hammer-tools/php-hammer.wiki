@@ -1,4 +1,4 @@
-Currently, **51 inspections** have been implemented.
+Currently, **53 inspections** have been implemented.
 
 # Code style
 
@@ -244,6 +244,16 @@ modify the expected behavior of the application.
 
 Only use this operator at specific points, such as to avoid a race condition using functions like `` mkdir() ``.
 
+<a id="override-missing-inspection"></a>
+
+## Missing #[Override] attribute
+
+This inspection helps you structure overridden methods more consistently by using the
+`` #[Override] `` attribute introduced in PHP 8.3.
+
+This attribute ensures compatibility with older PHP versions, inside and outside your IDE.
+You can use it safely.
+
 <a id="framework-optional-replacement-inspection"></a>
 
 ## Replace optional() function
@@ -340,6 +350,14 @@ This inspection helps avoid using alias functions by suggesting replacing them w
 This inspection verifies that the case of the class name that defines the file is
 the same as the name of the file. This difference can cause problems when publishing the project to a Unix environment.
 
+<a id="override-illegal-inspection"></a>
+
+## Illegal #[Override] attribute
+
+This inspection finds where the `` #[Override] `` attribute is used incorrectly.
+This means that a method is marked as an override when it's not actually overriding another method.
+In such cases, it's required to remove the attribute to prevent fatal errors in PHP 8.3 and later.
+
 <a id="compact-argument-invalid-inspection"></a>
 
 ## Invalid compact() argument
@@ -386,6 +404,9 @@ This inspection notifies the use of debug functions, assisting in locating and r
 
 This inspection ensures that an overridden method is calling its parent method,
 guaranteeing that the class will maintain the behavior declared by the parent method.
+
+By default, this inspection will occur even if you have explicitly added the `` #[Override] `` attribute to the method,
+but you can disable this option. If you do so, methods with this attribute will not require calls to the method defined in the parent.
 
 <a id="obsolete-function-inspection"></a>
 
