@@ -1,4 +1,4 @@
-Currently, **53 inspections** have been implemented.
+Currently, **54 inspections** have been implemented.
 
 # Code style
 
@@ -413,6 +413,20 @@ but you can disable this option. If you do so, methods with this attribute will 
 ## Obsolete function usage
 
 This inspection suggests replacing deprecated functions with their respective safer versions.
+
+<a id="sensitive-parameter-inspection"></a>
+
+## Sensitive parameter usage
+
+This inspection checks if potentially sensitive parameters are protected by the `` #[SensitiveParameter] `` attribute.
+Protecting parameters in this way ensures that in logs or debugging,
+sensitive information such as passwords or bank codes is replaced with a placeholder value.
+
+This feature will be available in PHP 8.2+; however, you can safely apply this attribute to older versions,
+with the understanding that the feature won't be available totally, and the value won't be protected.
+This will ensure that a future version migration will already include the feature.
+
+You can include or exclude other names in the options, in addition to the default ones.
 
 <a id="strict-comparison-inspection"></a>
 
