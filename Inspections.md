@@ -251,9 +251,6 @@ Only use this operator at specific points, such as to avoid a race condition usi
 This inspection helps you structure overridden methods more consistently by using the
 `` #[Override] `` attribute introduced in PHP 8.3.
 
-This attribute ensures compatibility with older PHP versions, inside and outside your IDE.
-You can use it safely.
-
 <a id="framework-optional-replacement-inspection"></a>
 
 ## Replace optional() function
@@ -422,9 +419,7 @@ This inspection checks if potentially sensitive parameters are protected by the 
 Protecting parameters in this way ensures that in logs or debugging,
 sensitive information such as passwords or bank codes is replaced with a placeholder value.
 
-This feature will be available in PHP 8.2+; however, you can safely apply this attribute to older versions,
-with the understanding that the feature won't be available totally, and the value won't be protected.
-This will ensure that a future version migration will already include the feature.
+This feature will be available in PHP 8.2+ projects.
 
 You can include or exclude other names in the options, in addition to the default ones.
 
