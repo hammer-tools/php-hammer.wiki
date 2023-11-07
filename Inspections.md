@@ -1,4 +1,4 @@
-Currently, **54 inspections** have been implemented.
+Currently, **55 inspections** have been implemented.
 
 # Code style
 
@@ -337,6 +337,23 @@ This means that the function used is unnecessary and can be replaced by type cas
 ## Usage of alias function
 
 This inspection helps avoid using alias functions by suggesting replacing them with the target function.
+
+<a id="useless-comparison-inspection"></a>
+
+## Useless comparison
+
+This inspection identifies simple cases where a type-checking is used unnecessarily.
+
+**For example:**
+
+```php
+$x = 123;
+
+if (is_int($x)) { ... }
+```
+
+In this case, it's easy to understand that `` is_int() `` will always be `` true ``
+since we can easily see that `` $x `` is an integer.
 
 # Code error
 
