@@ -1,4 +1,4 @@
-Currently, **55 inspections** have been implemented.
+Currently, **56 inspections** have been implemented.
 
 # Code style
 
@@ -338,7 +338,7 @@ This means that the function used is unnecessary and can be replaced by type cas
 
 This inspection helps avoid using alias functions by suggesting replacing them with the target function.
 
-<a id="useless-comparison-inspection"></a>
+<a id="useless-is-comparison-inspection"></a>
 
 ## Useless comparison
 
@@ -405,6 +405,29 @@ This inspection identifies the mistaken use of a variable related to a native ty
 which generates a fatal error.
 
 # Code warning
+
+<a id="dangerous-extract-inspection"></a>
+
+## Dangerous extract() call
+
+This inspection checks for a dangerous call to the `` extract() `` function.
+This function allows extracting an `` array `` where the keys represent the variable names to be extracted.
+If an extraction occurs without proper validation, a malicious actor could modify variables and alter the expected behavior of the application.
+
+**Consider the following code:**
+
+```php
+$isAdministrator = $user->isAdministrator(); // A true check.
+extract(Request::post()); // You shouldn't be doing this...
+```
+
+In the above case, if `` Request::post() `` contains something like `` [ "isAdministrator" => true ] ``,
+the previous variable will be overwritten with the value `` true ``.
+
+To protect against this, you can use the second parameter `` EXTR_SKIP ``,
+which allows variables to be created only if they don't already exist.
+Alternatively, you can keep using explicitly `` EXTR_OVERWRITE ``,
+which is the default, but only when you are certain about what you're doing.
 
 <a id="debug-function-usage-inspection"></a>
 
