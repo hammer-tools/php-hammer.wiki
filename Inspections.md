@@ -184,7 +184,8 @@ You can choose the preferred format of the generated arguments:
 
 ## Sort use() variables
 
-This inspection reinforces that the order of variables in the `` use() `` clause should be the same as the order in which they are used internally by the function.
+This inspection reinforces that the order of variables in the `` use() `` clause should be the same as the order in which they are
+used internally by the function.
 
 <a id="string-simplification-inspection"></a>
 
@@ -205,7 +206,8 @@ Additionally, it updates older type casts such as `` double `` and `` real `` to
 
 ## Unary increase/decrease format
 
-This inspection helps normalize the format of increment and decrement unary expressions (`` $a++ `` and `` $a-- ``, respectively),
+This inspection helps normalize the format of increment and decrement unary expressions (`` $a++ `` and `` $a-- ``,
+respectively),
 allowing you to decide which side the operator should be present on.
 
 However, not every unary expression can be modified,
@@ -412,7 +414,8 @@ which generates a fatal error.
 
 This inspection checks for a dangerous call to the `` extract() `` function.
 This function allows extracting an `` array `` where the keys represent the variable names to be extracted.
-If an extraction occurs without proper validation, a malicious actor could modify variables and alter the expected behavior of the application.
+If an extraction occurs without proper validation, a malicious actor could modify variables and alter the expected behavior of the
+application.
 
 **Consider the following code:**
 
