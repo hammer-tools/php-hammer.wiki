@@ -1,4 +1,4 @@
-Currently, **56 inspections** have been implemented.
+Currently, **57 inspections** have been implemented.
 
 # Code style
 
@@ -447,6 +447,14 @@ guaranteeing that the class will maintain the behavior declared by the parent me
 
 By default, this inspection will occur even if you have explicitly added the `` #[Override] `` attribute to the method,
 but you can disable this option. If you do so, methods with this attribute will not require calls to the method defined in the parent.
+
+<a id="nullable-argument-passed-inspection"></a>
+
+## Nullable argument passed to non-nullable parameter
+
+This inspection detects when a potentially <em>nullable</em> value (like `` ?string ``,
+`` string|null ``, or a literal `` null ``) is passed as an argument
+to a function or method parameter that does not accept null.
 
 <a id="obsolete-function-inspection"></a>
 
