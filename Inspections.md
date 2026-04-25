@@ -24,7 +24,9 @@ This inspection highlights that some array structures can be simplified.
 
 ## Call to __toString() can be simplified
 
-This inspection suggests replacing `` __toString() `` with a simple type cast `` (string) ``.
+This inspection suggests replacing explicit calls to `` __toString() `` with a simple `` (string) `` type cast.
+
+**Example:** `` $obj->__toString() `` becomes `` (string) $obj ``.
 
 <a id="case-separator-format-inspection"></a>
 
@@ -191,7 +193,9 @@ used internally by the function.
 
 ## String can be simplified
 
-This inspection identifies strings that can be simplified by using a type cast `` (string) ``.
+This inspection identifies string values that can be simplified by replacing the variable with a direct `` (string) `` type cast, or by removing the string wrapper entirely when used as an array key.
+
+**Example:** `` "$var" `` becomes `` (string) $var ``.
 
 <a id="type-cast-normalization-inspection"></a>
 
@@ -219,19 +223,23 @@ so this inspection only acts under safe conditions.
 
 This inspection enforces the use of curly braces on variables within strings to clarify the intent of the code.
 
+**Example:** `` "$var" `` becomes `` "{$var}" ``.
+
 # Code smell
 
 <a id="senseless-array-unpacking-inspection"></a>
 
 ## Array unpacking can be simplified
 
-This inspection identifies unnecessary unpacking of arrays and suggests replacing them with the array itself.
+This inspection identifies unnecessary unpacking of arrays and suggests replacing them with the variable itself.
+
+**Example:** `` [...$array] `` becomes just `` $array `` when the unpacking serves no purpose.
 
 <a id="compact-duplicated-terms-inspection"></a>
 
 ## Duplicated terms in compact()
 
-This inspection identifies duplicated terms in the `` compact() `` function.
+This inspection identifies duplicated terms in the `` compact() `` function and suggests removing them, since duplicate entries produce no different result.
 
 <a id="function-error-silenced-inspection"></a>
 
@@ -250,8 +258,9 @@ Only use this operator at specific points, such as to avoid a race condition usi
 
 ## Missing #[Override] attribute
 
-This inspection helps you structure overridden methods more consistently by using the
-`` #[Override] `` attribute introduced in PHP 8.3.
+This inspection helps you structure overridden methods more consistently by using the `` #[Override] `` attribute available since PHP 8.3.
+
+Options allow you to also check methods from traits, consider `` parent::call() `` as an implicit override marker, or enable the inspection even for older PHP versions to prepare for future upgrades.
 
 <a id="framework-optional-replacement-inspection"></a>
 
@@ -297,18 +306,17 @@ return $date?->isTomorrow();
 
 ## Senseless array_merge() usage
 
-This inspection checks for senseless usage of `` array_merge() ``.
+This inspection checks for senseless usage of `` array_merge() `` and suggests simpler alternatives when the call is unnecessary.
 
-In short, you should use `` array_merge() `` only when you have a set of arrays greater than one.
+**Example:** `` array_merge() `` becomes `` [] ``, and `` array_merge($a) `` becomes just `` $a ``.
 
 <a id="senseless-parent-call-empty-inspection"></a>
 
 ## Senseless call to empty parent method
 
-This inspection identifies calls to empty methods belonging to the parent class.
+This inspection identifies pointless calls to empty parent methods.
 
-Empty methods are usually created to indicate that an implementation of the class determines that an abstract method
-serves no purpose at that level and can be implemented at lower levels.
+Empty methods are usually created to indicate that an abstract method serves no purpose at a given inheritance level and will be implemented lower down — so calling them via `` parent::method() `` is unnecessary.
 
 ```php
 abstract class A {
@@ -331,14 +339,17 @@ class C extends B {
 
 ## Senseless number_format() with zero decimal point
 
-This inspection checks for calls to the `` number_format() `` function using zero as the decimal argument.
-This means that the function used is unnecessary and can be replaced by type casting, resulting in a performance gain of 50%+.
+This inspection checks for calls to `` number_format() `` with zero decimals and an empty separator, which can be replaced by a simple type cast, resulting in a 50%+ performance gain.
+
+**Example:** `` number_format($x, 0, '.', '') `` becomes `` (string) $x ``.
 
 <a id="function-alias-usage-inspection"></a>
 
 ## Usage of alias function
 
-This inspection helps avoid using alias functions by suggesting replacing them with the target function.
+This inspection helps avoid using alias functions by suggesting replacing them with their target function.
+
+**Example:** `` diskfreespace() `` becomes `` disk_free_space() ``, `` is_writeable() `` becomes `` is_writable() ``.
 
 <a id="useless-is-comparison-inspection"></a>
 
@@ -436,7 +447,9 @@ which is the default, but only when you are certain about what you're doing.
 
 ## Debug function usage
 
-This inspection notifies the use of debug functions, assisting in locating and removing them before the production step.
+This inspection notifies the use of debug functions (e.g., `` var_dump() ``, `` print_r() ``, `` dd() ``, `` dump() ``), assisting in locating and removing them before the production step.
+
+You can customize the native debug functions list, and optionally include functions from the **xdebug** extension and common PHP frameworks.
 
 <a id="missing-parent-call-inspection"></a>
 
@@ -460,7 +473,9 @@ to a function or method parameter that does not accept null.
 
 ## Obsolete function usage
 
-This inspection suggests replacing deprecated functions with their respective safer versions.
+This inspection suggests replacing obsolete functions with their respective safer alternatives.
+
+**Example:** `` rand() `` and `` mt_rand() `` are replaced by `` random_int() ``, which provides cryptographically secure random integers.
 
 <a id="sensitive-parameter-inspection"></a>
 
@@ -521,8 +536,23 @@ The difference in usage is subtle, so this inspection can help you avoid this ty
 
 ## Drop useless conditional
 
-This inspection identifies conditionals that can be safely removed
-since their `` else `` structure is identical to the main structure.
+This inspection identifies conditionals that can be safely removed since their `` else `` branch is identical to the main branch, making the conditional redundant.
+
+**Example:**
+
+```php
+if (condition()) {
+    doSomething();
+} else {
+    doSomething(); // identical block
+}
+```
+
+**Becomes:**
+
+```php
+doSomething();
+```
 
 <a id="array-map-first-class-inspection"></a>
 
